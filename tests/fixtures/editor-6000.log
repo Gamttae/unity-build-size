@@ -1,0 +1,44 @@
+Initialize engine version: 6000.0.58f1 (d0e5d4a3b2c1)
+Unity Editor version: 6000.0.58f1 (d0e5d4a3b2c1)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.0.58f1/Editor/Data/Resources/UnitySubsystems
+GfxDevice: creating device client; threaded=1
+Direct3D 12:
+    Version:  Direct3D 12.0 [level 12.0]
+    Renderer: NVIDIA GeForce RTX 4070 (ID=0x2786)
+    VRAM:     12282 MB
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.094 seconds
+Refreshing native plugins compatible for Editor in 41.17 ms, found 6 plugins.
+Building Library/Bee/artifacts/Win64/build.app/Contents/Resources/Data
+Building Scene 'Assets/Scenes/Boot.unity'
+Building Scene 'Assets/Scenes/Forest.unity'
+*** Completed bake of 4 scenes ***
+
+Build Report
+Uncompressed usage by category (Percentages based on user generated assets only):
+Textures               58.3 mb	 34.1% 
+Meshes                 9.1 mb	 5.3% 
+Animations             0.4 mb	 0.2% 
+Sounds                 6.2 mb	 3.6% 
+Shaders                4.8 mb	 2.8% 
+Other Assets           12.7 mb	 7.4% 
+Levels                 24.6 mb	 14.4% 
+Scripts                3.4 mb	 2.0% 
+Included DLLs          2.1 mb	 1.2% 
+File headers           1.0 mb	 0.6% 
+Total User Assets      171.1 mb	 100.0% 
+Complete build size    214.1 mb
+
+Used Assets and files from the Resources folder, sorted by uncompressed size:
+32.0 mb	18.7% Built-in Texture2D: sactx-0-8192x8192-ASTC-6x6-Terrain-4b1d9e7f
+ 12.6 mb	7.4% Assets/Art/Environment/forest_atlas.png
+ 8.9 mb	5.2% Assets/Scenes/Forest.unity
+ 5.4 mb	3.2% Assets/Art/Characters/villager_mesh.fbx
+ 3.1 mb	1.8% Assets/Audio/forest_ambience.ogg
+ 2.2 mb	1.3% Assets/Resources/level_list.asset
+ 900.0 kb	0.5% Assets/UI/font_cjk_subset.ttf
+ 64.0 kb	0.0% Assets/Shaders/Foliage.shader
+ 2048 b	0.0% Assets/Data/version.txt
+
+Build succeeded, 0 errors.
+Exiting batchmode successfully now!

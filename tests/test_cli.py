@@ -131,6 +131,53 @@ class DiffTests(unittest.TestCase):
                 run(["--diff", path, path])
         self.assertIn("no Build Report", str(caught.exception.code))
 
+    def test_max_delta_passes_when_the_build_fits_the_budget(self):
+        old = os.path.join(FIXTURES, "editor-2021.log")
+        new = os.path.join(FIXTURES, "editor-2019.log")
+        code, _, err = run(["--diff", old, new, "--max-delta", "5MB"])
+        self.assertEqual(code, 0)
+        self.assertNotIn("over the", err)
+
+    def test_max_delta_fails_with_a_reason_on_stderr(self):
+        old = os.path.join(FIXTURES, "editor-2021.log")
+        new = os.path.join(FIXTURES, "editor-2019.log")
+        code, out, err = run(["--diff", old, new, "--max-delta", "1MB"])
+        self.assertEqual(code, 1)
+        self.assertIn("over the --max-delta budget of 1.0 MB", err)
+        self.assertIn("largest growth", err)
+        self.assertIn("12.1 MB -> 14.1 MB", err)
+        # The table still prints; the gate is reported on stderr.
+        self.assertIn("By category", out)
+
+    def test_max_delta_json_reports_the_verdict(self):
+        old = os.path.join(FIXTURES, "editor-2021.log")
+        new = os.path.join(FIXTURES, "editor-2022.log")
+        code, out, _ = run(["--diff", old, new, "--max-delta", "1KB", "--json"])
+        self.assertEqual(code, 1)
+        payload = json.loads(out)
+        self.assertTrue(payload["over_budget"])
+        self.assertEqual(payload["max_delta_bytes"], 1024)
+        self.assertGreater(payload["delta"], 1024)
+
+    def test_max_delta_needs_diff(self):
+        log = os.path.join(FIXTURES, "editor-2021.log")
+        err = io.StringIO()
+        with redirect_stderr(err), redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as caught:
+                main([log, "--max-delta", "5MB"])
+        self.assertEqual(caught.exception.code, 2)
+        self.assertIn("only applies to --diff", err.getvalue())
+
+    def test_max_delta_rejects_a_bad_size(self):
+        old = os.path.join(FIXTURES, "editor-2021.log")
+        new = os.path.join(FIXTURES, "editor-2019.log")
+        err = io.StringIO()
+        with redirect_stderr(err), redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as caught:
+                main(["--diff", old, new, "--max-delta", "5 elephants"])
+        self.assertEqual(caught.exception.code, 2)
+        self.assertIn("--max-delta", err.getvalue())
+
 
 class UsageTests(unittest.TestCase):
     def test_requires_input(self):

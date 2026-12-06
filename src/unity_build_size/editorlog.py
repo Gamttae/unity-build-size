@@ -9,17 +9,21 @@ from .sizes import parse_percent, parse_size
 
 _CATEGORY = re.compile(
     r"^(?P<name>[A-Za-z][A-Za-z0-9 /&()._'-]*?)\s{2,}"
-    r"(?P<size>\d+(?:[.,]\d+)?\s*(?:bytes|byte|[kmgt]b))"
+    r"(?P<size>\d+(?:[.,]\d+)?\s*(?:bytes|byte|[kmgt]b|b))"
     r"(?:\s+(?P<percent>\d+(?:[.,]\d+)?%))?\s*$",
     re.IGNORECASE,
 )
 _ASSET = re.compile(
-    r"^\s+(?P<size>\d+(?:[.,]\d+)?\s*(?:bytes|byte|[kmgt]b))"
+    r"^\s*(?P<size>\d+(?:[.,]\d+)?\s*(?:bytes|byte|[kmgt]b|b))"
     r"(?:[ \t]+(?P<percent>\d+(?:[.,]\d+)?%))?"
     r"[ \t]+(?P<path>\S.*?)\s*$",
     re.IGNORECASE,
 )
-_TOTALS = {"total user assets", "complete build size", "total"}
+#: "Complete build size" in Unity 2022+, "Complete size" before that, plus variants.
+_TOTALS = {"total user assets", "complete build size", "complete size", "total"}
+#: The editor log is shared with other Unity threads, so a few unrelated lines can land
+#: inside the asset list. Skip them instead of ending the list at the first one.
+_MAX_FOREIGN_LINES = 3
 
 
 @dataclass
@@ -144,12 +148,19 @@ def _parse_section(lines: list[str], start: int, stop: int, source: str, index: 
             assets_at = offset
             break
     if assets_at is not None:
+        foreign = 0
         for line in text[assets_at + 1 :]:
-            if not line.strip():
+            if line.strip() == "Build Report" or line.strip().startswith("-----"):
                 break
             asset = _try_asset(line)
             if asset is None:
-                break
+                if not line.strip():
+                    break
+                foreign += 1
+                if foreign > _MAX_FOREIGN_LINES:
+                    break
+                continue
+            foreign = 0
             report.assets.append(asset)
 
     return report

@@ -12,7 +12,7 @@ you can act on.
 
 ```console
 $ unity-build-size ~/Library/Logs/Unity/Editor.log
-unity-build-size 0.1.0
+unity-build-size 0.1.1
 /Users/me/Library/Logs/Unity/Editor.log  build 2 of 2  line 48,721
 
 Uncompressed usage by category
@@ -84,7 +84,7 @@ Where the log is:
 
 | Platform | Path |
 | --- | --- |
-| macOS | `~/Library/Logs/Unity/Editor.log` |
+| macOS | `~/Library/Logs/Unity/Editor.log` (Unity 6.5+ also `<project>/Logs/Editor.log`) |
 | Windows | `%LOCALAPPDATA%\Unity\Editor\Editor.log` |
 | Linux | `~/.config/unity3d/Editor.log` |
 
@@ -96,7 +96,7 @@ that never built anything has no report, and the tool says so.
 
 ```console
 $ unity-build-size --dir Builds/WebGL
-unity-build-size 0.1.0
+unity-build-size 0.1.1
 WebGL  1,284 files, 68.5 MB
 
   compressed files  41.2 MB  (60.1% of the folder)
@@ -126,7 +126,7 @@ wrappers are counted as compressed and grouped by what is inside them.
 
 ```console
 $ unity-build-size --diff old/Editor.log Editor.log
-unity-build-size 0.1.0
+unity-build-size 0.1.1
 diff  old/Editor.log (build 2, complete build size) -> Editor.log (build 2, complete build size)
 
   12.1 MB -> 14.1 MB   +2.0 MB  (+16.5%)
@@ -190,12 +190,34 @@ $ unity-build-size Editor.log --json
 }
 ```
 
-A CI budget check that fails the build when it grows by more than 5 MB:
+A CI budget check that fails the build when it grows by more than 5 MB — one command,
+no JSON parsing:
 
 ```console
-unity-build-size --diff baseline.log Editor.log --json \
-  | python -c "import json,sys; d=json.load(sys.stdin); print(d['delta']); sys.exit(int(d['delta'] > 5*1024*1024))"
+unity-build-size --diff baseline.log Editor.log --max-delta 5MB
 ```
+
+The table (or `--json`) still prints; when the total grew past the budget the reason,
+the totals and the largest contributor go to **stderr** and the exit code is `1`, so a
+CI step fails with a readable log line.
+
+```console
+$ unity-build-size --diff baseline.log Editor.log --max-delta 1MB
+…table…
+unity-build-size: build grew by +2.0 MB, over the --max-delta budget of 1.0 MB
+  12.1 MB -> 14.1 MB  (+2.0 MB)
+  largest growth: +2.2 MB  Assets/Scenes/Level1.unity
+  raise --max-delta or shrink the build to pass this gate
+$ echo $?
+1
+```
+
+`--max-delta` takes the same units as Unity (`b`, `kb`, `mb`, `gb`, binary), with or
+without a space. With `--json` the diff also carries `max_delta_bytes` and
+`over_budget`. It works for `--diff` between two logs, two folders, or one of each.
+
+Exit codes: `0` OK, `1` the `--max-delta` gate failed, `2` usage error. A diff that
+shrank is always within budget.
 
 ### Options
 
@@ -204,13 +226,14 @@ unity-build-size --diff baseline.log Editor.log --json \
 | `LOG` | — | Editor.log to read. |
 | `-d`, `--dir DIR` | — | Scan a built player folder instead (repeatable). |
 | `--diff OLD NEW` | — | Compare two builds; each may be a log or a folder. |
+| `--max-delta SIZE` | — | With `--diff`, exit `1` when total growth exceeds this size (e.g. `5MB`). |
 | `--build WHICH` | `last` | `last`, `all`, or a 1-based build number. |
 | `-n`, `--top N` | `15` | Assets listed (`0` = all). |
 | `--json` | off | Machine-readable output. |
 
 ## What it reads
 
-Unity has printed the Build Report in two shapes over the years, and both are handled:
+Unity has printed the Build Report in three shapes over the years, and all are handled:
 
 ```
 Build Report
@@ -221,12 +244,21 @@ Total User Assets      6.9 mb	 56.8%
 Complete build size    12.1 mb
 
 Used Assets and files from the Resources folder, sorted by uncompressed size:
+16.0 mb	 8.6% Built-in Texture2D: sactx-0-4096x4096-ASTC-6x6-UIAtlas-9e1f2c3a
  1.4 mb	 11.5% Assets/Art/Environment/ground_albedo_4k.png
+512 b	 0.0% Assets/Data/tiny_flag.bin
 ```
 
-and the older heading without the parenthetical or the percent on the last line.
+- **Unity 2022 / Unity 6** write `Complete build size` with no percentage on that line;
+  **2019 / 2021** write `Complete size` and may add the percentage. Both are read as the
+  complete build total, never as a category.
+- Asset rows may start with or without a leading space, use `b` / `bytes` for tiny files,
+  and name built-in objects (`Built-in Texture2D: …`), all kept as written.
+- The Editor log is shared with other Unity threads, so up to three unrelated lines
+  inside the asset list are skipped instead of ending the list early.
+
 Percentages are shown exactly as Unity printed them — relative to the complete build
-size, which is why `Total User Assets` reads 56.8% rather than 100%. When a row has no
+size, which is why `Total User Assets` can read 56.8% rather than 100%. When a row has no
 percentage it is computed against the complete build size the same way.
 
 ## Limits

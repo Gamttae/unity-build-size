@@ -1,0 +1,44 @@
+Initialize engine version: 2022.3.62f1 (162a5a3c39b9)
+[Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/2022.3.62f1/Unity.app/Contents/Resources/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+Metal: Apple M2 Pro
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.121 seconds
+Registering precompiled unity dll's ...
+Registering platform support modules:
+Registering editor packages:
+Refreshing native plugins compatible for Editor in 38.42 ms, found 4 plugins.
+Building Library/Bee/artifacts/macOS/build.app/Contents/Resources/Data
+Building Scene 'Assets/Scenes/Boot.unity'
+Building Scene 'Assets/Scenes/OpenWorld.unity'
+*** Completed bake of 6 scenes ***
+
+Build Report
+Uncompressed usage by category (Percentages based on user generated assets only):
+Textures               42.6 mb	 38.4% 
+Meshes                 6.8 mb	 6.1% 
+Animations             1.2 mb	 1.1% 
+Sounds                 4.9 mb	 4.4% 
+Shaders                3.1 mb	 2.8% 
+Other Assets           7.4 mb	 6.7% 
+Levels                 18.2 mb	 16.4% 
+Scripts                2.6 mb	 2.3% 
+Included DLLs          1.9 mb	 1.7% 
+File headers           0.8 mb	 0.7% 
+Total User Assets      110.9 mb	 100.0% 
+Complete build size    186.4 mb
+
+Used Assets and files from the Resources folder, sorted by uncompressed size:
+16.0 mb	8.6% Built-in Texture2D: sactx-0-4096x4096-ASTC-6x6-UIAtlas-9e1f2c3a
+ 8.4 mb	4.5% Assets/Art/Environment/terrain_albedo_4k.png
+[Licensing::Module] Trying to connect to existing licensing client channel...
+ 6.1 mb	3.3% Assets/Scenes/OpenWorld.unity
+ 3.2 mb	1.7% Assets/Art/Characters/hero_rig.fbx
+ 2.4 mb	1.3% Assets/Audio/ambience_forest.ogg
+ 1.1 mb	0.6% Assets/Resources/config.json
+ 640.0 kb	0.3% Assets/UI/font_main.ttf
+ 128.0 kb	0.1% Assets/Shaders/Water.shader
+5120 b	0.0% Assets/Data/tiny_flag.bin
+
+Build succeeded, 0 errors.
+Exiting batchmode successfully now!

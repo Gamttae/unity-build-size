@@ -67,6 +67,57 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(report.complete_build_size, parse_size("14.1 mb"))
         self.assertEqual(report.category_size("Sounds"), parse_size("1.5 mb"))
 
+    def test_2022_log_with_unnamed_assets_and_interleaved_lines(self):
+        report = parse_build_reports(fixture("editor-2022.log"))[0]
+        self.assertEqual(len(report.categories), 10)
+        self.assertEqual(report.complete_build_size, parse_size("186.4 mb"))
+        self.assertEqual(report.total_user_assets, parse_size("110.9 mb"))
+        # Nine asset rows, including a Built-in entry, a byte-sized file and one
+        # unrelated licensing line in the middle that must not end the list.
+        self.assertEqual(len(report.assets), 9)
+        self.assertTrue(report.assets[0].path.startswith("Built-in Texture2D:"))
+        self.assertEqual(report.assets[-1].path, "Assets/Data/tiny_flag.bin")
+        self.assertEqual(report.assets[-1].size, 5120)
+
+    def test_unity_6_log(self):
+        report = parse_build_reports(fixture("editor-6000.log"))[0]
+        self.assertEqual(len(report.categories), 10)
+        self.assertEqual(len(report.assets), 9)
+        self.assertEqual(report.complete_build_size, parse_size("214.1 mb"))
+        self.assertEqual(report.category_size("Textures"), parse_size("58.3 mb"))
+        self.assertEqual(report.category_size("Scripts"), parse_size("3.4 mb"))
+        self.assertAlmostEqual(report.categories[0].percent or 0, 34.1)
+        self.assertEqual(report.assets[-1].path, "Assets/Data/version.txt")
+        self.assertEqual(report.total, parse_size("214.1 mb"))
+
+    def test_pre_2022_complete_size_label(self):
+        text = (
+            "Build Report\n"
+            "Uncompressed usage by category:\n"
+            "Textures               2.0 mb\t 80.0% \n"
+            "Complete size          2.5 mb\t 100.0% \n"
+            "\n"
+            "Used Assets, sorted by uncompressed size:\n"
+            " 2.0 mb\t 80.0% Assets/tex.png\n"
+        )
+        report = parse_build_reports(text)[0]
+        self.assertEqual(report.complete_build_size, parse_size("2.5 mb"))
+        self.assertEqual(len(report.categories), 1)
+        self.assertEqual(report.categories[0].name, "Textures")
+
+    def test_byte_unit_on_asset_rows(self):
+        text = (
+            "Build Report\n"
+            "Uncompressed usage by category:\n"
+            "Textures               2.0 mb\t 80.0% \n"
+            "Complete build size    2.5 mb\n"
+            "\n"
+            "Used Assets, sorted by uncompressed size:\n"
+            " 512 b\t 0.0% Assets/tiny.bin\n"
+        )
+        report = parse_build_reports(text)[0]
+        self.assertEqual(report.assets[0].size, 512)
+
     def test_ignores_log_noise(self):
         text = "Total: 4.2 seconds (this is not a build report)\nBuild succeeded.\n"
         self.assertEqual(parse_build_reports(text), [])
