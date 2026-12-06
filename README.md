@@ -12,7 +12,7 @@ you can act on.
 
 ```console
 $ unity-build-size ~/Library/Logs/Unity/Editor.log
-unity-build-size 0.1.1
+unity-build-size 0.1.2
 /Users/me/Library/Logs/Unity/Editor.log  build 2 of 2  line 48,721
 
 Uncompressed usage by category
@@ -96,7 +96,7 @@ that never built anything has no report, and the tool says so.
 
 ```console
 $ unity-build-size --dir Builds/WebGL
-unity-build-size 0.1.1
+unity-build-size 0.1.2
 WebGL  1,284 files, 68.5 MB
 
   compressed files  41.2 MB  (60.1% of the folder)
@@ -126,7 +126,7 @@ wrappers are counted as compressed and grouped by what is inside them.
 
 ```console
 $ unity-build-size --diff old/Editor.log Editor.log
-unity-build-size 0.1.1
+unity-build-size 0.1.2
 diff  old/Editor.log (build 2, complete build size) -> Editor.log (build 2, complete build size)
 
   12.1 MB -> 14.1 MB   +2.0 MB  (+16.5%)
@@ -211,6 +211,12 @@ unity-build-size: build grew by +2.0 MB, over the --max-delta budget of 1.0 MB
 $ echo $?
 1
 ```
+
+`--max-delta` is measured on the **whole build**, not on one category or one asset: the
+complete build size when the report prints it, otherwise total user assets (or the sum of
+the category table), and for a folder scan the sum of every file. A category that grows
+while another shrinks can therefore still pass the gate; use the category table when you
+need a per-category ceiling.
 
 `--max-delta` takes the same units as Unity (`b`, `kb`, `mb`, `gb`, binary), with or
 without a space. With `--json` the diff also carries `max_delta_bytes` and
