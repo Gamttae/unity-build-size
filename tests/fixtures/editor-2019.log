@@ -1,0 +1,33 @@
+Initialize engine version: 2019.4.40f1 (ffc62b691db5)
+Refreshing native plugins compatible for Editor in 51.00 ms, found 4 plugins.
+Building Scene 'Assets/Scenes/Level1.unity'
+Done building scenes.
+
+Build Report
+Uncompressed usage by category:
+Textures               3.1 mb	 22.0% 
+Meshes                 1.0 mb	 7.1% 
+Animations             0.2 mb	 1.4% 
+Sounds                 1.5 mb	 10.6% 
+Shaders                0.3 mb	 2.1% 
+Other Assets           0.8 mb	 5.7% 
+Levels                 2.2 mb	 15.6% 
+Scripts                0.9 mb	 6.4% 
+Included DLLs          0.5 mb	 3.5% 
+File headers           0.4 mb	 2.8% 
+Total User Assets      10.9 mb	 77.3% 
+Complete build size    14.1 mb	 
+
+Used Assets, sorted by uncompressed size:
+ 2.2 mb	 15.6% Assets/Scenes/Level1.unity
+ 1.8 mb	 12.8% Assets/Art/Tiles/tileset_atlas.png
+ 1.2 mb	 8.5% Assets/Audio/level1_theme.wav
+ 0.9 mb	 6.4% Assets/Prefabs/Enemy.prefab
+ 0.7 mb	 5.0% Assets/Art/Props/crate.png
+ 0.4 mb	 2.8% Assets/Scripts/LevelManager.cs
+ 0.3 mb	 2.1% Assets/Shaders/Sprite.shader
+ 0.2 mb	 1.4% Assets/Resources/levels.json
+ 128.0 kb	 0.9% Assets/UI/font_title.ttf
+ 64.0 kb	 0.4% Assets/Audio/click.wav
+
+Build succeeded.

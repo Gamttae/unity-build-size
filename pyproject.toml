@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unity-build-size"
+version = "0.1.0"
+description = "Explain what is in a Unity build: read the Build Report, scan a build folder, compare two builds"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tae-kyung" }]
+keywords = [
+    "unity",
+    "unity3d",
+    "game-development",
+    "build-size",
+    "editor-log",
+    "webgl",
+    "optimization",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: System :: Filesystems",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+unity-build-size = "unity_build_size.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Gamttae/unity-build-size"
+Issues = "https://github.com/Gamttae/unity-build-size/issues"
+Source = "https://github.com/Gamttae/unity-build-size"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+unity_build_size = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "UP", "RUF"]

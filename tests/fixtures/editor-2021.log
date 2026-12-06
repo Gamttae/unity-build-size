@@ -1,0 +1,87 @@
+Initialize engine version: 2021.3.16f1 (d2c21f0ef2f1)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2021.3.16f1/Editor/Data/Resources/UnitySubsystems
+GfxDevice: creating device client; threaded=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3060 (ID=0x2504)
+    Vendor:   NVIDIA
+    VRAM:     12110 MB
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.150 seconds
+Registering precompiled unity dll's ...
+Registering platform support modules:
+Registering editor packages:
+Refreshing native plugins compatible for Editor in 43.21 ms, found 5 plugins.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Building Scene 'Assets/Scenes/Boot.unity'
+Building Scene 'Assets/Scenes/Main.unity'
+Building Scene 'Assets/Scenes/UI.unity'
+*** Completed bake of 3 scenes ***
+
+Build Report
+Uncompressed usage by category (Percentages based on user generated assets only):
+Textures               1.2 mb	 14.5% 
+Meshes                 0.4 mb	 4.8% 
+Animations             0.0 kb	 0.0% 
+Sounds                 0.3 mb	 3.6% 
+Shaders                0.2 mb	 2.4% 
+Other Assets           0.6 mb	 7.2% 
+Levels                 0.9 mb	 10.8% 
+Scripts                0.5 mb	 6.0% 
+Included DLLs          0.4 mb	 4.8% 
+File headers           0.3 mb	 3.6% 
+Total User Assets      4.8 mb	 57.8% 
+Complete build size    8.3 mb	 
+
+Used Assets and files from the Resources folder, sorted by uncompressed size:
+ 0.9 mb	 10.8% Assets/Scenes/Main.unity
+ 0.6 mb	 7.2% Assets/Art/Environment/ground_albedo.png
+ 0.4 mb	 4.8% Assets/Art/Characters/hero_mesh.fbx
+ 0.3 mb	 3.6% Assets/Audio/music_theme.ogg
+ 0.2 mb	 2.4% Assets/Art/Environment/skybox_hdr.hdr
+ 0.2 mb	 2.4% Assets/Resources/config.json
+ 0.1 mb	 1.2% Assets/Scripts/GameManager.cs
+ 96.0 kb	 1.1% Assets/UI/font_main.ttf
+ 64.0 kb	 0.8% Assets/Art/Environment/grass_diffuse.png
+ 32.0 kb	 0.4% Assets/Shaders/Water.shader
+
+Build succeeded, 0 errors.
+Exiting batchmode successfully now!
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Refresh completed in 0.398520 seconds
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Total: 4.2 seconds (this is not a build report)
+
+Build Report
+Uncompressed usage by category (Percentages based on user generated assets only):
+Textures               2.6 mb	 21.4% 
+Meshes                 0.5 mb	 4.1% 
+Animations             0.1 mb	 0.8% 
+Sounds                 0.4 mb	 3.3% 
+Shaders                0.2 mb	 1.6% 
+Other Assets           0.7 mb	 5.8% 
+Levels                 1.1 mb	 9.0% 
+Scripts                0.6 mb	 4.9% 
+Included DLLs          0.4 mb	 3.3% 
+File headers           0.3 mb	 2.5% 
+Total User Assets      6.9 mb	 56.8% 
+Complete build size    12.1 mb	 
+
+Used Assets and files from the Resources folder, sorted by uncompressed size:
+ 1.1 mb	 9.0% Assets/Scenes/Main.unity
+ 1.4 mb	 11.5% Assets/Art/Environment/ground_albedo_4k.png
+ 0.6 mb	 4.9% Assets/Art/Environment/ground_normal_4k.png
+ 0.5 mb	 4.1% Assets/Art/Characters/hero_mesh.fbx
+ 0.4 mb	 3.3% Assets/Audio/music_theme.ogg
+ 0.3 mb	 2.5% Assets/Audio/ambience_forest.ogg
+ 0.2 mb	 1.6% Assets/Resources/config.json
+ 0.1 mb	 0.8% Assets/Scripts/GameManager.cs
+ 96.0 kb	 0.8% Assets/UI/font_main.ttf
+ 64.0 kb	 0.5% Assets/Art/Environment/grass_diffuse.png
+ 48.0 kb	 0.4% Assets/Shaders/Water.shader
+ 32.0 kb	 0.3% Assets/UI/font_latin_fallback.ttf
+ 16.0 kb	 0.1% Assets/Resources/level_list.asset
+
+Build succeeded, 0 errors.
