@@ -54,11 +54,13 @@ answers the two questions that actually come up:
 
 ## Install
 
+Not on PyPI yet, so install it from this repository:
+
 ```console
-pip install unity-build-size
+pip install git+https://github.com/Gamttae/unity-build-size
 ```
 
-Or from a checkout, with no install step:
+Or run it from a checkout with no install step:
 
 ```console
 git clone https://github.com/Gamttae/unity-build-size
